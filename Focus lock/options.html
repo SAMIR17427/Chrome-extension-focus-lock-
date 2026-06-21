@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Focus Lock — Settings</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="page-header">
+      <span class="logo">🔒</span>
+      <div>
+        <h1>Focus Lock</h1>
+        <p class="subtitle">Settings &amp; Dashboard</p>
+      </div>
+    </header>
+
+    <!-- Dashboard summary -->
+    <section class="card">
+      <h2>Lock Status</h2>
+      <div class="dashboard-grid">
+        <div class="dash-item">
+          <span class="dash-label">Lock Start Date</span>
+          <span class="dash-value" id="lockStart">—</span>
+        </div>
+        <div class="dash-item">
+          <span class="dash-label">Lock End Date</span>
+          <span class="dash-value" id="lockEnd">—</span>
+        </div>
+        <div class="dash-item">
+          <span class="dash-label">Days Remaining</span>
+          <span class="dash-value" id="daysRemaining">—</span>
+        </div>
+        <div class="dash-item">
+          <span class="dash-label">Status</span>
+          <span class="dash-value" id="statusValue">—</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Blocking toggle -->
+    <section class="card">
+      <h2>Protection</h2>
+      <div class="toggle-row">
+        <div>
+          <strong>Block Incognito &amp; Enforce Focus Lock</strong>
+          <p class="muted">Cannot be disabled until the 21-day lock period ends.</p>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="blockingToggle" />
+          <span class="slider"></span>
+        </label>
+      </div>
+      <p id="toggleWarning" class="warning hidden"></p>
+    </section>
+
+    <!-- Enable in Incognito instructions -->
+    <section class="card">
+      <h2>Enable Focus Lock in Incognito</h2>
+      <p class="muted">
+        Chrome does not run any extension inside Incognito windows unless you
+        explicitly allow it. Without this step, Focus Lock cannot detect or
+        close Incognito windows at all.
+      </p>
+      <ol class="steps">
+        <li>Open <code>chrome://extensions</code> in the address bar.</li>
+        <li>Find <strong>Focus Lock</strong> in the list.</li>
+        <li>Click <strong>Details</strong>.</li>
+        <li>Toggle on <strong>Allow in Incognito</strong>.</li>
+      </ol>
+    </section>
+
+    <!-- Tamper log -->
+    <section class="card">
+      <h2>Anti-Tamper Log</h2>
+      <p class="muted">
+        Every detected attempt to modify lock data is recorded below and the
+        original protected values are automatically restored.
+      </p>
+      <table class="log-table">
+        <thead>
+          <tr><th>Time</th><th>Event</th></tr>
+        </thead>
+        <tbody id="tamperLogBody">
+          <tr><td colspan="2" class="muted">No tamper attempts recorded.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Limitations -->
+    <section class="card limitations">
+      <h2>Known Limitations</h2>
+      <ul>
+        <li>
+          Chrome will not run Focus Lock inside Incognito windows unless you
+          grant "Allow in Incognito" yourself. If that permission is never
+          granted (or is later revoked), Incognito blocking will not work —
+          this is a Chrome privacy restriction, not a bug.
+        </li>
+        <li>
+          Any extension — including this one — can be disabled or removed at
+          any time from <code>chrome://extensions</code>. No Chrome
+          extension API exists that can prevent its own removal.
+        </li>
+        <li>
+          Tamper detection here uses a lightweight checksum for casual
+          protection. It is not a substitute for system-level parental
+          controls or OS-level restrictions if stronger guarantees are
+          needed.
+        </li>
+        <li>
+          Clearing browsing data, resetting Chrome, or reinstalling the
+          extension can erase locally stored lock data; Focus Lock will
+          re-initialize a fresh 21-day period if this happens.
+        </li>
+      </ul>
+    </section>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>
